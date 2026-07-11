@@ -1,0 +1,14 @@
+.descriptive-list {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0.5rem;
+}
+
+.descriptive-list dt, .descriptive-list dd {
+  font-size: var(--text-sm);
+}
+
+.descriptive-list dd {
+  overflow-wrap: break-word;
+  min-width: 0;
+}

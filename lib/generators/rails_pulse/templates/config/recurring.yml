@@ -1,0 +1,20 @@
+# Rails Pulse recurring jobs for Solid Queue (Rails 8).
+# Adjust schedules to match config.events_processing_interval in your initializer
+# (default: every 5 minutes for ProcessEventsJob).
+#
+# Ensure a Solid Queue worker is running (bin/jobs) and listens to the rails_pulse queue.
+
+rails_pulse_process_events:
+  class: RailsPulse::ProcessEventsJob
+  queue: rails_pulse
+  schedule: every 5 minutes
+
+rails_pulse_summary:
+  class: RailsPulse::SummaryJob
+  queue: rails_pulse
+  schedule: at 5 minutes past every hour
+
+rails_pulse_cleanup:
+  class: RailsPulse::CleanupJob
+  queue: rails_pulse
+  schedule: every day at 1am

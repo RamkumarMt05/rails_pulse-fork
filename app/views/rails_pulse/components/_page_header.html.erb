@@ -1,0 +1,25 @@
+<div class="breadcrumb-container">
+  <nav class="breadcrumb mis-2 mbs-2" aria-label="Breadcrumb">
+    <% breadcrumbs.each_with_index do |crumb, index| %>
+      <% if crumb[:current] %>
+        <span class="text-primary" aria-disabled="true" aria-current="page" role="link"><%= crumb[:title] %></span>
+      <% else %>
+        <%= link_to crumb[:title], crumb[:path] %>
+      <% end %>
+      <% unless index == breadcrumbs.length - 1 %>
+        <%= rails_pulse_icon 'chevron-right', width: 14, height: 14, class: "breadcrumb-separator mbe-1" %>
+      <% end %>
+    <% end %>
+  </nav>
+
+  <% if (defined?(taggable) && taggable.present?) || (defined?(show_active_filters) && show_active_filters) %>
+    <div class="breadcrumb-tags gap">
+      <% if defined?(show_active_filters) && show_active_filters %>
+        <%= render 'rails_pulse/components/active_filters' %>
+      <% end %>
+      <% if defined?(taggable) && taggable.present? %>
+        <%= render 'rails_pulse/tags/tag_manager', taggable: taggable %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

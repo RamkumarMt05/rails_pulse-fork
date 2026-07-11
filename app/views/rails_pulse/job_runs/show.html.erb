@@ -1,0 +1,52 @@
+<%= render 'rails_pulse/components/page_header', taggable: @run %>
+
+<div class="row">
+  <div class="grid-item">
+    <%= render 'rails_pulse/components/panel', title: 'Job Run Details' do %>
+      <dl class="descriptive-list mbs-4">
+        <dt>Job Class</dt>
+        <dd><%= link_to @job.name, job_path(@job) %></dd>
+        <dt>Status</dt>
+        <dd>
+          <%= @run.status.humanize %>
+        </dd>
+        <dt>Occurred At</dt>
+        <dd><%= @run.occurred_at.strftime("%b %d, %Y %l:%M:%S %p") %></dd>
+        <% if @run.enqueued_at %>
+          <dt>Enqueued At</dt>
+          <dd><%= @run.enqueued_at.strftime("%b %d, %Y %l:%M:%S %p") %></dd>
+        <% end %>
+        <dt>Duration</dt>
+        <dd><%= number_to_human(@run.duration || 0, units: { unit: "ms", thousand: "s" }, precision: 2) %></dd>
+        <dt>Attempts</dt>
+        <dd><%= @run.attempts %></dd>
+        <dt>Queue</dt>
+        <dd><%= @job.queue_name || 'default' %></dd>
+      </dl>
+    <% end %>
+  </div>
+
+  <div class="grid-item">
+    <%= render 'rails_pulse/components/panel', title: 'Performance Breakdown' do %>
+      <% breakdown = operations_performance_breakdown(@operations) %>
+      <dl class="descriptive-list mbs-4">
+        <dt>Database</dt>
+        <dd><%= breakdown[:database] %>% (<%= pluralize(@operations.by_type('sql').count, 'query') %>)</dd>
+        <dt>View Rendering</dt>
+        <dd><%= breakdown[:view] %>%</dd>
+        <dt>Application Logic</dt>
+        <dd><%= breakdown[:application] %>%</dd>
+        <dt>Other Operations</dt>
+        <dd><%= breakdown[:other] %>%</dd>
+        <dt>Total Operations</dt>
+        <dd><%= @operations.count %></dd>
+        <dt>Slowest Operation</dt>
+        <dd><%= @operations.maximum(:duration)&.round(2) %> ms</dd>
+      </dl>
+    <% end %>
+  </div>
+</div>
+
+<%= render 'rails_pulse/requests/flame_graph', title: 'Job Execution Trace', help_text: 'Each row is a layer of your stack. Many short Database bars means N+1 queries. Wide Action bars indicate slow application code. This visualization helps identify performance bottlenecks in job execution.' %>
+
+<%= render 'operations', operations: @operations %>

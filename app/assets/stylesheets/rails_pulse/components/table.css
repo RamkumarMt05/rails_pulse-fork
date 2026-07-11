@@ -1,0 +1,61 @@
+:where(.table) {
+  caption-side: bottom;
+  font-size: var(--text-sm);
+  inline-size: var(--size-full);
+
+  caption {
+    color: var(--color-text-subtle);
+    margin-block-start: var(--size-4);
+  }
+
+  thead {
+    color: var(--color-text-subtle);
+  }
+
+  tbody tr {
+    border-block-start-width: var(--border);
+  }
+
+  tr:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+
+  /* In dark mode, row hover and footer need a light tint to appear elevated */
+  html[data-color-scheme="dark"] & tr:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  html[data-color-scheme="dark"] & tfoot {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  th {
+    font-weight: var(--font-medium);
+    text-align: start;
+  }
+
+  th,
+  td {
+    padding: var(--size-2);
+  }
+
+  /* Truncated cell styles */
+  td.truncate-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  td.truncate-cell a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  tfoot {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-block-start-width: var(--border);
+    font-weight: var(--font-medium);
+  }
+}

@@ -1,0 +1,15 @@
+<dt>Duration</dt>
+<dd><%= operation.duration.round(2) %>ms</dd>
+
+<dt>Operation Type</dt>
+<dd><%= operation.operation_type.humanize %></dd>
+
+<% if operation.label.present? && operation.label != operation.operation_type %>
+  <dt>Operation</dt>
+  <dd><%= html_escape(truncate(operation.label, length: 150)) %></dd>
+<% end %>
+
+<% if operation.codebase_location.present? %>
+  <dt>Source</dt>
+  <dd><code><%= html_escape(operation.codebase_location.split('/').last(3).join('/')) %></code></dd>
+<% end %>

@@ -1,0 +1,128 @@
+/* Tag Manager Container */
+.breadcrumb-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  min-height: 2.5rem;
+}
+
+.breadcrumb-tags {
+  display: flex;
+  align-items: center;
+}
+
+/* Tag Manager */
+.tag-manager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tag-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tag-list span {
+  padding-right: 3px !important;
+}
+
+/* Individual Tag */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Tag chips — pill shape with subtle translucent fill */
+.tag-list .badge {
+  border-radius: 9999px;
+  padding-top: 4px;
+}
+
+.tag-list .badge--secondary {
+  --badge-background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  --badge-border-color: var(--color-border);
+}
+
+/* Tag Remove Button */
+.tag-remove {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: currentColor;
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.tag-remove:hover {
+  opacity: 0.9;
+}
+
+.tag-remove span {
+  line-height: 1;
+  font-weight: 400;
+  margin-left: 2px;
+  font-size: 13px;
+}
+
+/* Add Tag Container */
+.tag-add-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Override badge--positive for the "tag +" button — use subtle outlined style */
+.tag-add-button {
+  --badge-background: transparent;
+  --badge-border-color: var(--color-border-dark);
+  --badge-box-shadow: none;
+  --badge-color: var(--color-text-subtle);
+  border-radius: 9999px;
+  border-style: dashed;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.tag-add-button:hover {
+  --badge-border-color: var(--color-positive);
+  --badge-color: var(--color-positive);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .breadcrumb-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .breadcrumb-tags {
+    width: 100%;
+  }
+
+  .tag-manager {
+    width: 100%;
+  }
+}
